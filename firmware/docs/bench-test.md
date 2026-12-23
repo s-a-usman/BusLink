@@ -1,6 +1,6 @@
 # Bench test: ESP32 + A7672E-FASE
 
-Checks GPS, 4G, 2G and a secure MQTT connection on one set, then prints a
+Checks GPS, 4G, 2G, a secure MQTT connection and the BusLink server on one set, then prints a
 summary. Allow about 20 minutes per SIM card.
 
 ## 1. Before wiring
@@ -61,6 +61,7 @@ Open a serial monitor at **115200** baud, with line ending set to newline.
 | No GPS position | Move into the open, and check the antenna is on GPS(4G) |
 | Modem restarted | Use a stronger 5V supply and shorter, thicker power wires |
 | TLS handshake failed | Type `trace on`, then `net`, and keep the whole output |
+| Server: no known root matches | Send Claude the summary, a certificate needs adding |
 
 The test uses EMQX's public broker and sends only random numbers. The summary
 leaves out your position, phone number and SIM number. The trace doesn't, so

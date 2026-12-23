@@ -238,12 +238,12 @@ void A7672::mqttStop() {
 
 bool A7672::httpRequest(const std::string& url, const std::string& caName,
                         const std::string& header, const std::string* json,
-                        HttpResult* result) {
+                        HttpResult* result, bool checkCertificate) {
   *result = HttpResult();
   if (!safeForAt(url) || !safeForAt(header)) return false;
   httpEnd();
   if (at_.command("+HTTPINIT", 30000) != At::Ok) return false;
-  if (!configureTls(kHttpTls, caName, true)) return false;
+  if (!configureTls(kHttpTls, caName, checkCertificate)) return false;
   if (at_.command("+HTTPPARA=\"SSLCFG\"," + num(kHttpTls)) != At::Ok ||
       at_.command("+HTTPPARA=\"URL\",\"" + url + "\"") != At::Ok) {
     return false;

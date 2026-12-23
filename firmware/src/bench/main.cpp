@@ -11,6 +11,7 @@
 #include "board.h"
 #include "esp_port.h"
 #include "roots.h"
+#include "server.h"
 
 using namespace buslink;
 
@@ -41,9 +42,10 @@ struct Result {
   Outcome outcome = Outcome::NotRun;
   String note = String();
 };
-enum { kModem, kSim, kGps, kLte, kLteMqtt, kGsm, kGsmMqtt, kStable, kCount };
+enum { kModem, kSim, kGps, kLte, kLteMqtt, kWeb, kGsm, kGsmMqtt, kStable, kCount };
 Result results[kCount] = {{"Modem"},   {"SIM card"},        {"GPS"},
-                          {"4G"},      {"4G secure MQTT"},  {"2G"},
+                          {"4G"},      {"4G secure MQTT"},
+                          {"BusLink server"},  {"2G"},
                           {"2G secure MQTT"}, {"Steady power"}};
 bool stopRequested = false;
 bool traceOn = false;
@@ -309,6 +311,40 @@ void testMqtt(int which) {
   set(which, back == kRoundTrips, note);
 }
 
+// Opens the BusLink server's front page over HTTPS, sending nothing about this
+// set. The modem can't show the server's certificate chain, so this finds the
+// root that it accepts.
+void testServer() {
+  Serial.println("\n[Server] " BUSLINK_SERVER);
+  const std::string url = BUSLINK_SERVER "/";
+  HttpResult r;
+  bool answered = false;
+  for (const RootCertificate& root : WEB_ROOTS) {
+    if (stopRequested) return;
+    const uint32_t start = millis();
+    if (!modem.installCertificate(root.name, root.pem)) {
+      set(kWeb, false, "Could not copy the certificate to the modem");
+      return;
+    }
+    answered = modem.httpRequest(url, root.name, "", nullptr, &r) &&
+               r.status >= 100 && r.status < 700;
+    modem.httpEnd();
+    if (answered) {
+      set(kWeb, r.status < 500, "HTTP " + String(r.status) + " in " +
+                                    String((millis() - start) / 1000.0, 1) +
+                                    " s, certificate checked with " + root.name);
+      return;
+    }
+    Serial.printf("  With %s: failed (code %d)\n", root.name, r.status);
+  }
+  const int code = r.status;
+  answered = modem.httpRequest(url, "", "", nullptr, &r, false) &&
+             r.status >= 100 && r.status < 700;
+  modem.httpEnd();
+  set(kWeb, false, answered ? String("Reached, but no known root matches its certificate")
+                            : "Can't be reached (code " + String(code) + ")");
+}
+
 void testNetwork(RadioMode mode, int netResult, int mqttResult) {
   const bool lte = mode == RadioMode::Only4G;
   const char* want = lte ? "4G" : "2G";
@@ -429,6 +465,7 @@ void run(bool gps, bool network) {
     if (gps) testGps();
     if (network && !stopRequested && testSim()) {
       testNetwork(RadioMode::Only4G, kLte, kLteMqtt);
+      if (results[kLte].outcome == Outcome::Pass && !stopRequested) testServer();
       if (!stopRequested) testNetwork(RadioMode::Only2G, kGsm, kGsmMqtt);
     }
     modem.setRadioMode(RadioMode::Auto);

@@ -62,7 +62,7 @@ class A7672 {
   // httpEnd().
   bool httpRequest(const std::string& url, const std::string& caName,
                    const std::string& header, const std::string* json,
-                   HttpResult* result);
+                   HttpResult* result, bool checkCertificate = true);
   bool httpBody(size_t offset, size_t size,
                 const std::function<bool(const uint8_t*, size_t)>& sink,
                 size_t* received);
