@@ -49,7 +49,7 @@ class AtModem {
   // Reads exactly the bytes announced by "+HTTPREAD: <n>" into `sink`.
   bool httpRead(size_t offset, size_t size,
                 const std::function<bool(const uint8_t*, size_t)>& sink,
-                size_t* received, uint32_t timeoutMs = 60000);
+                size_t* received, uint32_t timeoutMs = 10000);
 
   // Lines received since the last command started (diagnostics, tests).
   const std::deque<std::string>& lines() const { return lines_; }

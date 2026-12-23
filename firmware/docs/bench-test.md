@@ -9,7 +9,8 @@ summary. Allow about 20 minutes per SIM card.
   connector marked **4G/NB** and the GPS antenna on **GPS(4G)**, next to the USB
   socket. **GPS(NB)** is for a different modem.
 - Put an active data SIM, with its PIN lock off, in **SIM1**.
-- Power the modem board from its own **5V supply rated 2A or more**. The ESP32's
+- Power the modem board from its own **5V supply rated 2A or more**. On a bench
+  supply, set 5.0V and a current limit of 2.5A or higher. The ESP32's
   5V pin can't supply the modem's bursts, and 12V may make the regulator hot.
 - With the modem powered and nothing on UTX, measure **UTX to GND** with a
   multimeter. About 3V is right. If it reads about 1.8V, stop: the board needs a

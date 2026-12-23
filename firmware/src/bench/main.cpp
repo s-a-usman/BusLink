@@ -213,14 +213,7 @@ bool testSim() {
     set(kSim, false, state.empty() ? "No SIM found" : "SIM says " + String(state.c_str()));
     return false;
   }
-  std::string imsi;
-  if (at.command("+CIMI") == At::Ok) {
-    for (const std::string& line : at.lines()) {
-      if (line.size() >= 14 && line.find_first_not_of("0123456789") == std::string::npos) {
-        imsi = line;
-      }
-    }
-  }
+  const std::string imsi = modem.imsi();
   String apn = config.apn.length() ? config.apn : String(apnForImsi(imsi));
   if (!modem.setApn(apn.c_str())) {
     set(kSim, false, "The modem refused the APN");

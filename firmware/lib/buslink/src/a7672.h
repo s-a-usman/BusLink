@@ -38,6 +38,7 @@ class A7672 {
   // True once the modem answers. Turns command echo off.
   bool ready(uint32_t timeoutMs);
 
+  std::string imsi();  // empty when there is no SIM
   bool setRadioMode(RadioMode mode);
   bool setApn(const std::string& apn);
   // 1 or 5 = registered. Looks at LTE and GSM registration.

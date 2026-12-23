@@ -281,6 +281,11 @@ bool AtModem::httpRead(size_t offset, size_t size,
   // "+HTTPREAD: 0" closes the data.
   done = done && waitLine("+HTTPREAD: 0", timeoutMs);
   httpSink_ = nullptr;
+  if (!done) {  // bytes went missing: stop waiting for them
+    armed_ = raw_ = Raw::None;
+    rawLeft_ = 0;
+    buffer_.clear();
+  }
   *received = httpGot_;
   return done && !httpFailed_;
 }

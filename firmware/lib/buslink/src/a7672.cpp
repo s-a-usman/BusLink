@@ -59,6 +59,17 @@ bool A7672::ready(uint32_t timeoutMs) {
   return false;
 }
 
+std::string A7672::imsi() {
+  if (at_.command("+CIMI") != At::Ok) return std::string();
+  for (const std::string& line : at_.lines()) {
+    if (line.size() >= 14 &&
+        line.find_first_not_of("0123456789") == std::string::npos) {
+      return line;
+    }
+  }
+  return std::string();
+}
+
 bool A7672::setRadioMode(RadioMode mode) {
   return at_.command("+CNMP=" + num(static_cast<int>(mode)), 15000) == At::Ok;
 }
