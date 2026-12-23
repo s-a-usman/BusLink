@@ -152,6 +152,8 @@ dialog::backdrop { background: #14202b80; }
 .copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; margin-top: 6px; }
 .copy code { font-size: 1.05rem; background: var(--wash); padding: 9px 12px; border-radius: 8px; overflow-wrap: anywhere; }
 .prose { max-width: 640px; gap: 10px; } .prose h2 { margin-top: 12px; }
+/* Leaves room for the location button beside the map credits. */
+.app .maplibregl-ctrl-attrib { max-width: calc(100vw - 72px); }
 .maplibregl-ctrl-group button { min-height: 0; display: block; }
 
 @media (min-width: 800px) {
