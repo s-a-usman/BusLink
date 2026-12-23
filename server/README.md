@@ -68,7 +68,8 @@ Trackers log in to EMQX over TLS on port 8883 with their device ID as the userna
 
 - `t` is GPS time in Unix seconds. `sp` is km/h, `hd` degrees, `sig` raw CSQ (99 = unknown), `ig` ignition, `bat` 1 on the backup battery. Only `t`, `la` and `lo` are required.
 - A message holds up to 100 readings, oldest first. Repeats are ignored, so resending is safe. Readings more than 7 days old or 5 minutes ahead are dropped.
-- `fw`, when set, is `{"ver","url","size","sha256","sig"}`. The server passes it on without checking the signature; the tracker does that.
+- `fw`, when set, is `{"ver","url","size","sha256","sig"}`. The server passes it on without checking the signature; the tracker does that. The host in `url` must answer range requests with HTTP 206, because units download in 64 KB pieces.
+- The modem can't mark its last will as retained, so the retained status can still say `"on":1` after a unit loses power. The server treats silence as offline.
 
 First setup is `POST /api/device/register` with `{"device_id","code","key","fw"}`, where `key` is 64 hex digits made on the unit. The answer is `{"config","mqtt":{"host","port","username","password"}}`. Later, `GET /api/device/config` with `Authorization: Bearer {id}:{key}` returns the settings.
 
