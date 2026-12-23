@@ -29,7 +29,7 @@ Sign-in codes are printed in the first terminal instead of being emailed. Tests:
 
 ## Put it online
 
-1. **Cloudflare.** `npx wrangler login`, then `npx wrangler d1 create buslink`. Put the printed `database_id` in `wrangler.jsonc`, then `npm run deploy`.
+1. **Cloudflare.** The site is the Worker `buslink`, at https://buslink.buslink-ng.workers.dev, with the D1 database named in `wrangler.jsonc`. Workers Builds deploys it from `main`: root directory `server`, deploy command `npm run deploy`, and an API token that has *D1: Edit*, which new build tokens lack. To deploy from a computer instead: `npx wrangler login`, then `npm run deploy`.
 2. **EMQX Serverless.** Create a deployment, then:
    - *Access Control > Authorization > All Users*, in this order: allow publish to `buslink/v1/${username}/report`, allow publish to `buslink/v1/${username}/status`, allow subscribe to `buslink/v1/${username}/config`, deny publish and subscribe on `#`. Without the last rule every tracker can read and write everything.
    - *Data Integration*: an HTTP Server connector to the site's address with the header `x-buslink-secret` set to `HOOK_SECRET`. Then a rule with the SQL below and an action that sends `POST` to `/hooks/emqx` with the body below.

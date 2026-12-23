@@ -3,16 +3,17 @@
   "name": "buslink",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false, // a preview would share the live database
   "assets": {
     "directory": "./public",
     "run_worker_first": ["/api/*", "/auth/*", "/hooks/*"]
   },
-  // Replace database_id with the id printed by: npx wrangler d1 create buslink
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "buslink",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "c504ce98-24f0-4c7b-9bd4-70f9f00b83de",
       "migrations_dir": "migrations"
     }
   ],
