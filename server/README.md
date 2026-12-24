@@ -29,12 +29,12 @@ Sign-in codes are printed in the first terminal instead of being emailed. Tests:
 
 ## Put it online
 
-1. **Cloudflare.** The site is the Worker `buslink`, at https://buslink.buslink-ng.workers.dev, with the D1 database named in `wrangler.jsonc`. Workers Builds deploys it from `main`: root directory `server`, deploy command `npm run deploy`, and an API token that has *D1: Edit*, which new build tokens lack. To deploy from a computer instead: `npx wrangler login`, then `npm run deploy`.
+1. **Cloudflare.** The site is the Worker `buslink`, at https://buslink.buslink-ng.workers.dev, with the D1 database named in `wrangler.jsonc`. Workers Builds deploys it from `main`: root directory `server`, deploy command `npm run deploy`, and an API token that has *D1: Edit* and *Cloudflare Pages: Edit*, which new build tokens lack. The same command publishes the short public address, https://buslink.pages.dev, from `pages/`: it serves the website files and passes `/api` and `/auth` to the Worker. Trackers and EMQX keep using the Worker's own address. To deploy from a computer instead: `npx wrangler login`, then `npm run deploy`.
 2. **EMQX Serverless.** Create a deployment, then:
    - *Access Control > Authorization > All Users*, in this order: allow publish to `buslink/v1/${username}/report`, allow publish to `buslink/v1/${username}/status`, allow subscribe to `buslink/v1/${username}/config`, deny publish and subscribe on `#`. Without the last rule every tracker can read and write everything.
    - *Data Integration*: an HTTP Server connector to the site's address with the header `x-buslink-secret` set to `HOOK_SECRET`. Then a rule with the SQL below and an action that sends `POST` to `/hooks/emqx` with the body below.
    - An API key, for sending settings to trackers.
-3. **Google sign-in.** Create an OAuth web client in Google Cloud with the redirect address `https://<site>/auth/google/callback`.
+3. **Google sign-in.** Create an OAuth web client in Google Cloud with the redirect addresses `https://buslink.pages.dev/auth/google/callback` and `https://buslink.buslink-ng.workers.dev/auth/google/callback`.
 4. **Secrets.** Set each with `npx wrangler secret put NAME`, or in the Cloudflare dashboard.
 
 ```sql
@@ -52,7 +52,7 @@ SELECT username, topic, payload FROM "buslink/v1/+/report", "buslink/v1/+/status
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in |
 | `MQTT_HOST` | The EMQX address trackers connect to |
 | `EMQX_API_URL`, `EMQX_APP_ID`, `EMQX_APP_SECRET` | The EMQX API address, ending in `/api/v5`, and its key |
-| `BREVO_API_KEY`, `EMAIL_FROM` | Optional: codes by email. Needs a domain you own, or the emails tend to land in spam |
+| `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD` | A Gmail account that sends sign-in codes, and an app password made for it. Gmail allows about 500 emails a day |
 
 Never set `EMAIL_MODE` online: it writes sign-in codes to the log.
 

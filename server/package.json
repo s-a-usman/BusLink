@@ -5,11 +5,12 @@
   "scripts": {
     "vendor": "node scripts/vendor.mjs",
     "dev": "npm run vendor && wrangler d1 migrations apply buslink --local && wrangler dev",
-    "deploy": "npm run vendor && wrangler d1 migrations apply buslink --remote && wrangler deploy",
+    "deploy": "npm run vendor && wrangler d1 migrations apply buslink --remote && wrangler deploy && npm run deploy:pages",
     "simulate": "node simulator/simulate.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "demo": "wrangler d1 execute buslink --local --file seed/demo.sql"
+    "demo": "wrangler d1 execute buslink --local --file seed/demo.sql",
+    "deploy:pages": "wrangler pages deploy --cwd pages --branch main"
   },
   "dependencies": {
     "hono": "^5.0.5",

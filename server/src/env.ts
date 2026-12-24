@@ -8,8 +8,9 @@ export interface Env {
   GOOGLE_CLIENT_SECRET?: string;
   /** "console" prints sign-in codes instead of emailing them. Local work only. */
   EMAIL_MODE?: string;
-  BREVO_API_KEY?: string;
-  EMAIL_FROM?: string;
+  /** A Gmail account for sending codes, with an app password rather than its real one. */
+  GMAIL_ADDRESS?: string;
+  GMAIL_APP_PASSWORD?: string;
   EMQX_API_URL?: string;
   EMQX_APP_ID?: string;
   EMQX_APP_SECRET?: string;

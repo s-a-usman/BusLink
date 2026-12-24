@@ -46,14 +46,33 @@ input[type=checkbox] { width: 22px; min-height: 22px; margin: 0; accent-color: v
 .hint { color: var(--soft); font-size: .9rem; }
 .problem { background: #fdf0ef; color: var(--bad); padding: 10px 14px; border-radius: var(--r); }
 
-/* Sign-in */
-.signin { max-width: 400px; margin: 0 auto; padding: max(8vh, 32px) 20px 32px; display: grid; gap: 16px; }
-.signin-logo { width: 220px; height: auto; margin: 0 0 20px -8px; }
+/* Sign-in: the brand on one side and the form on the other, stacked on a phone */
+.signin { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; }
+.brand { background: #143f63; color: #d5e8f7; position: relative; overflow: hidden; display: grid; justify-items: center; align-content: center; gap: 14px; padding: 48px 24px 116px; }
+.brand img { width: min(86%, 640px); height: auto; }
+.brand p { font-size: 1.05rem; }
+.brand-route { position: absolute; left: 6%; right: 6%; bottom: 8px; width: 88%; max-height: 96px; fill: none; stroke: #2f6b9c; stroke-width: 7; stroke-linejoin: round; }
+.brand-route circle { fill: #143f63; }
+.brand-route .brand-bus { fill: #fff; stroke: none; offset-path: path("M1000 98L939 0L714 102L462 203L254 301L78 388L66 258L0 247"); animation: ride 40s ease-in-out infinite alternate; }
+@keyframes ride { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@media (prefers-reduced-motion: reduce) { .brand-route .brand-bus { animation: none; offset-distance: 45%; } }
+.signin-form { width: 100%; max-width: 440px; margin: 0 auto; padding: 36px 24px 32px; display: grid; gap: 16px; align-content: start; }
+.google { gap: 12px; }
+@media (min-width: 800px) {
+  .signin { grid-template: 100dvh / 1.25fr 1fr; }
+  .brand { padding: 24px 24px 22vh; gap: 20px; }
+  .brand p { font-size: 1.3rem; }
+  .brand-route { bottom: 5vh; max-height: 26vh; }
+  .signin-form { align-content: center; overflow-y: auto; }
+  .signin-form h1 { font-size: 2.1rem; }
+}
 .signin form { display: grid; gap: 10px; }
 .lede { color: var(--soft); }
 .or { text-align: center; color: var(--soft); }
 .code { font-size: 1.5rem; letter-spacing: .3em; font-variant-numeric: tabular-nums; }
 .privacy { margin-top: 12px; }
+.tip { background: #fff4e0; color: #6b4000; padding: 10px 14px; border-radius: var(--r); font-size: .95rem; }
+.signin-form .row { gap: 4px 20px; }
 
 /* Live map */
 .app { position: fixed; inset: 0; overflow: hidden; }
@@ -160,6 +179,7 @@ dialog::backdrop { background: #14202b80; }
   .sheet { inset: 76px auto 16px 10px; width: 380px; max-height: none; border-radius: 14px; box-shadow: 0 2px 14px #14202b40; padding-top: 14px; }
   .sheet.closed .sheet-body { display: block; }
   .grip { display: none; }
+  .app .maplibregl-ctrl-top-left { left: 392px; } /* beside the list, not under it */
   .split { grid-template-columns: 400px minmax(0, 1fr); align-items: start; }
   .split .pane { height: calc(100dvh - 200px); position: sticky; top: 16px; }
 }
