@@ -101,6 +101,26 @@ describe('sign-in', () => {
     expect(statuses).toEqual([200, 200, 200, 200, 429, 429]);
   });
 
+  it('asks a new email user for a name and keeps it', async () => {
+    const { cookie } = await signIn('ada@student.edu');
+    expect((await call('/api/me', { cookie })).json.name).toBe('');
+    expect((await call('/api/me', { method: 'PUT', cookie, body: { name: ' ' } })).status).toBe(400);
+    await call('/api/me', { method: 'PUT', cookie, body: { name: ' Ada Bello ' } });
+    expect((await signIn('ada@student.edu')).cookie).not.toBe(cookie);
+    expect((await call('/api/me', { cookie })).json.name).toBe('Ada Bello');
+  });
+
+  it('refuses addresses that could smuggle in mail commands', async () => {
+    for (const email of ['a@b.com>\r\nRCPT TO:<x@y.com', 'a b@c.com', '<a@b.com>', 'a@b.com,c@d.com', 'é@b.com']) {
+      expect((await call('/auth/email/start', { body: { email } })).status, email).toBe(400);
+    }
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    for (const email of ["o'neil+bus@mail.buk.edu.ng", 'a.b-c_d@x.co']) {
+      expect((await call('/auth/email/start', { body: { email } })).status, email).toBe(200);
+    }
+    vi.restoreAllMocks();
+  });
+
   it('refuses writes from another site', async () => {
     const res = await call('/auth/signout', { method: 'POST', cookie: manager, headers: { origin: 'https://evil.test' } });
     expect(res.status).toBe(403);

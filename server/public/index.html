@@ -38,10 +38,19 @@
       </form>
       <form id="code-form" hidden>
         <label for="code">6-digit code</label>
-        <p class="hint">Sent to <b id="sent-to"></b>. It can take a minute, and may land in spam.</p>
+        <p class="hint">Sent to <b id="sent-to"></b>.</p>
         <input id="code" name="code" class="code" autocomplete="one-time-code" inputmode="numeric" maxlength="7" required>
         <button class="big">Sign in</button>
-        <button type="button" class="link" id="other-email">Use a different email</button>
+        <p class="tip"><b>No email after a minute?</b> Check your spam or junk folder, and mark it “Not spam” so the next one arrives normally.</p>
+        <div class="row">
+          <button type="button" class="link" id="resend">Send a new code</button>
+          <button type="button" class="link" id="other-email">Use a different email</button>
+        </div>
+      </form>
+      <form id="name-form" hidden>
+        <label for="name">Your name</label>
+        <input id="name" name="name" autocomplete="name" maxlength="100" required>
+        <button class="big">Continue</button>
       </form>
       <p class="hint privacy">BusLink keeps your name, email address and account type, and never records your location. <a href="/privacy">Privacy notice</a></p>
     </div>

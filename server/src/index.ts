@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { auth, requireManager, requireUser } from './auth';
 import { safeEqual } from './crypto';
 import { device } from './device';
-import { type App, type Env, nowSeconds } from './env';
+import { type App, type Env, jsonBody, nowSeconds } from './env';
 import { trackOf } from './geo';
 import { type Forwarded, ingest } from './ingest';
 import { liveBuses } from './live';
@@ -41,6 +41,13 @@ app.route('/auth', auth);
 
 app.use('/api/*', requireUser);
 app.get('/api/me', (c) => c.json(c.get('user')));
+app.put('/api/me', async (c) => {
+  const { name } = await jsonBody(c);
+  const clean = typeof name === 'string' ? name.trim().slice(0, 100) : '';
+  if (!clean) return c.json({ error: 'Enter your name.' }, 400);
+  await c.env.DB.prepare('UPDATE users SET name = ? WHERE id = ?').bind(clean, c.get('user').id).run();
+  return c.json({ ok: true });
+});
 app.get('/api/routes', async (c) => {
   const { results } = await c.env.DB.prepare('SELECT * FROM routes ORDER BY name').all<RouteRow>();
   return c.json(

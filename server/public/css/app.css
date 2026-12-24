@@ -71,6 +71,8 @@ input[type=checkbox] { width: 22px; min-height: 22px; margin: 0; accent-color: v
 .or { text-align: center; color: var(--soft); }
 .code { font-size: 1.5rem; letter-spacing: .3em; font-variant-numeric: tabular-nums; }
 .privacy { margin-top: 12px; }
+.tip { background: #fff4e0; color: #6b4000; padding: 10px 14px; border-radius: var(--r); font-size: .95rem; }
+.signin-form .row { gap: 4px 20px; }
 
 /* Live map */
 .app { position: fixed; inset: 0; overflow: hidden; }

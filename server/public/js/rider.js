@@ -41,6 +41,13 @@ async function showSignIn() {
       button.disabled = false;
     };
   };
+  const enter = (role) => {
+    location.href = role === 'manager' ? '/manage' : '/';
+  };
+  const sendCode = async () => {
+    await api('/auth/email/start', { email: $('email').value });
+    $('code').value = '';
+  };
   const codeStep = (on) => {
     $('code-form').hidden = !on;
     $('email-form').hidden = on;
@@ -49,15 +56,36 @@ async function showSignIn() {
     $(on ? 'code' : 'email').focus();
   };
   submit($('email-form'), async () => {
-    await api('/auth/email/start', { email: $('email').value });
+    await sendCode();
     $('sent-to').textContent = $('email').value.trim();
-    $('code').value = '';
     codeStep(true);
   });
   submit($('code-form'), async () => {
-    const { role } = await api('/auth/email/verify', { email: $('email').value, code: $('code').value });
-    location.href = role === 'manager' ? '/manage' : '/';
+    const { role, name } = await api('/auth/email/verify', { email: $('email').value, code: $('code').value });
+    if (name) return enter(role);
+    // Google supplies a name; a first sign-in by email has to ask for one.
+    $('code-form').hidden = true;
+    $('name-form').hidden = false;
+    $('name').focus();
+    submit($('name-form'), async () => {
+      await api('/api/me', { name: $('name').value }, 'PUT');
+      enter(role);
+    });
   });
+  $('resend').onclick = async () => {
+    $('resend').disabled = true;
+    problem('');
+    try {
+      await sendCode();
+      $('resend').textContent = 'New code sent';
+    } catch (err) {
+      problem(err.message);
+    }
+    setTimeout(() => {
+      $('resend').disabled = false;
+      $('resend').textContent = 'Send a new code';
+    }, 30000);
+  };
   $('other-email').onclick = () => codeStep(false);
 }
 

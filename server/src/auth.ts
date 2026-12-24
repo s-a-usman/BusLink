@@ -15,7 +15,7 @@ const COOKIE = { path: '/', secure: true, httpOnly: true, sameSite: 'Lax' } as c
 export const cleanEmail = (v: unknown): string | null => {
   if (typeof v !== 'string') return null;
   const email = v.trim().toLowerCase();
-  return email.length <= 254 && /^[^\s@,<>"]+@[^\s@,<>"]+\.[^\s@,<>"]+$/.test(email) ? email : null;
+  return email.length <= 254 && /^[!#-+\--;=?A-~]+@[a-z0-9.-]+\.[a-z0-9-]+$/.test(email) ? email : null;
 };
 
 export const isOwner = (env: Env, email: string) =>
@@ -85,8 +85,8 @@ auth.post('/email/start', async (c) => {
   if (!(await allow(c.env, `code:${email}`, 4, 900)) || !(await allow(c.env, `code-ip:${ip}`, 60, 3600))) {
     return c.json({ error: 'Too many codes requested. Try again in 15 minutes.' }, 429);
   }
-  // Keeps one busy day inside the email provider's free limit of 300.
-  if (!(await allow(c.env, 'code-all', 280, 86400))) {
+  // Gmail stops sending for a day after about 500.
+  if (!(await allow(c.env, 'code-all', 450, 86400))) {
     return c.json({ error: 'Email sign-in is full for today. Use Google, or try tomorrow.' }, 429);
   }
   const code = sixDigits();
@@ -124,7 +124,7 @@ auth.post('/email/verify', async (c) => {
     .run();
   if (used.meta.changes !== 1) return c.json({ error: 'That code was already used.' }, 400);
   const user = await signIn(c, email, '');
-  return c.json({ role: user.role });
+  return c.json({ role: user.role, name: user.name });
 });
 
 const callbackUrl = (c: Context<App>) => new URL('/auth/google/callback', c.req.url).toString();
