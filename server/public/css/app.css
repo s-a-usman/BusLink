@@ -48,10 +48,10 @@ input[type=checkbox] { width: 22px; min-height: 22px; margin: 0; accent-color: v
 
 /* Sign-in: a street map with the brand on one side and the form on a card, stacked on a phone */
 .signin { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: var(--wash); }
-.brand { background: #143f63; color: #d5e8f7; position: relative; overflow: hidden; padding: 36px 24px calc(47vw + 8px); }
+.brand { background: #143f63 radial-gradient(120% 75% at 50% 28%, #1f6299, #143f63 55%, #0b2a45); color: #d5e8f7; position: relative; overflow: hidden; padding: 36px 24px calc(47vw + 8px); }
 .brand-name { position: relative; display: grid; justify-items: center; gap: 12px; }
-/* Clears the streets from behind the logo. */
-.brand-name::before { content: ""; position: absolute; inset: -28% -15%; background: radial-gradient(closest-side, #143f63 45%, #143f6300); }
+/* Light behind the logo, which also clears the streets there. */
+.brand-name::before { content: ""; position: absolute; inset: -22% -20%; background: radial-gradient(closest-side, #2570ad, #1f6299 45%, #1f629900); }
 .brand-name > * { position: relative; }
 .brand img { width: min(72%, 420px); height: auto; }
 .brand p { font-size: 1.05rem; }
