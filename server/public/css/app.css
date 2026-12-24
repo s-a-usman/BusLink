@@ -46,24 +46,37 @@ input[type=checkbox] { width: 22px; min-height: 22px; margin: 0; accent-color: v
 .hint { color: var(--soft); font-size: .9rem; }
 .problem { background: #fdf0ef; color: var(--bad); padding: 10px 14px; border-radius: var(--r); }
 
-/* Sign-in: the brand on one side and the form on the other, stacked on a phone */
-.signin { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; }
-.brand { background: #143f63; color: #d5e8f7; position: relative; overflow: hidden; display: grid; justify-items: center; align-content: center; gap: 14px; padding: 48px 24px 116px; }
-.brand img { width: min(86%, 640px); height: auto; }
+/* Sign-in: a street map with the brand on one side and the form on a card, stacked on a phone */
+.signin { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: var(--wash); }
+.brand { background: #143f63; color: #d5e8f7; position: relative; overflow: hidden; padding: 36px 24px calc(47vw + 8px); }
+.brand-name { position: relative; display: grid; justify-items: center; gap: 12px; }
+/* Clears the streets from behind the logo. */
+.brand-name::before { content: ""; position: absolute; inset: -28% -15%; background: radial-gradient(closest-side, #143f63 45%, #143f6300); }
+.brand-name > * { position: relative; }
+.brand img { width: min(72%, 420px); height: auto; }
 .brand p { font-size: 1.05rem; }
-.brand-route { position: absolute; left: 6%; right: 6%; bottom: 8px; width: 88%; max-height: 96px; fill: none; stroke: #2f6b9c; stroke-width: 7; stroke-linejoin: round; }
-.brand-route circle { fill: #143f63; }
-.brand-route .brand-bus { fill: #fff; stroke: none; offset-path: path("M1000 98L939 0L714 102L462 203L254 301L78 388L66 258L0 247"); animation: ride 40s ease-in-out infinite alternate; }
+.scene { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 20px); overflow: visible; }
+.scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.scene .glow { stroke: #5fb0ee; stroke-width: 26; opacity: .4; filter: blur(12px); }
+.scene .route { stroke: #8cc8f5; stroke-width: 9; }
+.stops circle { fill: #143f63; stroke: #fff; stroke-width: 5; }
+.bus { offset-path: path("M910 1034l-7-12l-21-82l-69 43l-47 24l-192 68l-210 88l-203 117l-10-13l21-16l4-19l-10-14l-1-8l4-4l-13-10l6-18l-14-7l-22-46l-12 6l-12 16l-11 5"); offset-rotate: 0deg; animation: ride 40s ease-in-out infinite alternate; }
+.bus rect { fill: #fff; }
+.scene .bus path { fill: var(--deep); fill-rule: evenodd; }
 @keyframes ride { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-@media (prefers-reduced-motion: reduce) { .brand-route .brand-bus { animation: none; offset-distance: 45%; } }
-.signin-form { width: 100%; max-width: 440px; margin: 0 auto; padding: 36px 24px 32px; display: grid; gap: 16px; align-content: start; }
+@media (prefers-reduced-motion: reduce) { .bus { animation: none; offset-distance: 45%; } }
+.credit { position: absolute; right: 12px; top: 8px; font-size: .75rem; color: #b5d3ea; text-decoration: none; }
+.signin-form { position: relative; width: calc(100% - 32px); max-width: 440px; margin: -28px auto 28px; padding: 28px 24px; display: grid; gap: 16px; align-content: start; align-self: start; background: var(--paper); border-radius: 20px; box-shadow: 0 1px 3px #143f6326, 0 18px 44px -12px #143f6347; }
 .google { gap: 12px; }
-@media (min-width: 800px) {
+@media (min-width: 800px) and (min-aspect-ratio: 1/1) {
   .signin { grid-template: 100dvh / 1.25fr 1fr; }
-  .brand { padding: 24px 24px 22vh; gap: 20px; }
+  .brand { padding: 24px 24px 23vw; display: grid; align-content: center; }
+  .brand-name { gap: 20px; }
+  .brand img { width: min(72%, 600px); }
   .brand p { font-size: 1.3rem; }
-  .brand-route { bottom: 5vh; max-height: 26vh; }
-  .signin-form { align-content: center; overflow-y: auto; }
+  .scene { height: 100%; }
+  .credit { top: auto; bottom: 10px; }
+  .signin-form { align-self: center; max-height: calc(100dvh - 32px); overflow-y: auto; padding: 40px 36px; margin: 16px auto; }
   .signin-form h1 { font-size: 2.1rem; }
 }
 .signin form { display: grid; gap: 10px; }
