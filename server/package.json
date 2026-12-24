@@ -1,0 +1,29 @@
+{
+  "name": "buslink-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "dev": "npm run vendor && wrangler d1 migrations apply buslink --local && wrangler dev",
+    "deploy": "npm run vendor && wrangler d1 migrations apply buslink --remote && wrangler deploy",
+    "simulate": "node simulator/simulate.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "demo": "wrangler d1 execute buslink --local --file seed/demo.sql"
+  },
+  "dependencies": {
+    "hono": "^5.0.5",
+    "maplibre-gl": "^6.23.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0",
+    "vitest": "^5.1.2",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "typescript": "^7.1.2",
+    "mqtt": "^5.18.1",
+    "@cloudflare/vitest-plugin": "^1.13.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

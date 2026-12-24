@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BusLink: live buses in Kano</title>
+  <meta name="description" content="See where your bus is and when it will reach your stop.">
+  <meta name="theme-color" content="#1d5f97">
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/rider.js"></script>
+</head>
+<body>
+  <main id="signin" class="signin" hidden>
+    <img class="signin-logo" src="/img/logo.svg" alt="BusLink" width="260" height="96">
+    <h1>Know when your bus will arrive</h1>
+    <p class="lede">Sign in to see live buses and arrival times at your stop.</p>
+    <p id="problem" class="problem" role="alert" hidden></p>
+    <a id="google" class="button big google" href="/auth/google/start" hidden>Continue with Google</a>
+    <p id="or" class="or" hidden>or</p>
+    <form id="email-form" hidden>
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+      <button class="big">Email me a code</button>
+    </form>
+    <form id="code-form" hidden>
+      <label for="code">6-digit code</label>
+      <p class="hint">Sent to <b id="sent-to"></b>. It can take a minute, and may land in spam.</p>
+      <input id="code" name="code" class="code" autocomplete="one-time-code" inputmode="numeric" maxlength="7" required>
+      <button class="big">Sign in</button>
+      <button type="button" class="link" id="other-email">Use a different email</button>
+    </form>
+    <p class="hint privacy">BusLink keeps your name, email address and account type, and never records your location. <a href="/privacy">Privacy notice</a></p>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <div id="map" class="map" role="region" aria-label="Map of live buses"></div>
+    <header class="topbar">
+      <img src="/img/logo.svg" alt="BusLink" width="92" height="34">
+      <button id="account" class="round" aria-haspopup="dialog" aria-label="Your account"></button>
+    </header>
+    <section id="sheet" class="sheet" aria-label="Buses and stops">
+      <button id="grip" class="grip" aria-expanded="true" aria-controls="sheet-body" aria-label="Show or hide the list"></button>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div id="sheet-body" class="sheet-body"></div>
+    </section>
+  </div>
+</body>
+</html>

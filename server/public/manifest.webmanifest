@@ -1,0 +1,9 @@
+{
+  "name": "BusLink",
+  "short_name": "BusLink",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1d5f97",
+  "icons": [{ "src": "/img/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

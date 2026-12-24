@@ -1,0 +1,14 @@
+# Copy to .dev.vars for local work. Never commit .dev.vars.
+# On Cloudflare, set each of these with: npx wrangler secret put NAME
+HOOK_SECRET=local-hook-secret
+OWNER_EMAILS=you@example.com
+# Local only: prints sign-in codes in the terminal instead of emailing them.
+EMAIL_MODE=console
+# GOOGLE_CLIENT_ID=
+# GOOGLE_CLIENT_SECRET=
+# BREVO_API_KEY=
+# EMAIL_FROM=
+# EMQX_API_URL=
+# EMQX_APP_ID=
+# EMQX_APP_SECRET=
+# MQTT_HOST=
